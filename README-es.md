@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-repro-audit-hero-en-dark.webp">
-  <img src="docs/assets/dsh-repro-audit-hero-en-light.webp" width="100%" alt="dsh-repro-audit: tres casos reales del benchmark — repro-0001 reproducible con 0 huecos, repro-0002 partial con dirty_worktree y no_seed, repro-0008 con data/input.csv modificado como drift; a la derecha, los diez códigos de hueco y los tres hallazgos de drift, debajo la nota de que un manifiesto prueba que los bytes existían, no que el análisis sea correcto">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-hero-en-light.webp" width="100%" alt="dsh-repro-audit: tres casos reales del benchmark — repro-0001 reproducible con 0 huecos, repro-0002 partial con dirty_worktree y no_seed, repro-0008 con data/input.csv modificado como drift; a la derecha, los diez códigos de hueco y los tres hallazgos de drift, debajo la nota de que un manifiesto prueba que los bytes existían, no que el análisis sea correcto">
 </picture>
 
 # dsh-repro-audit
@@ -29,8 +29,8 @@
 Niveles: `reproducible` (sin hueco de error/aviso), `partial` (solo avisos), `not_reproducible` (cualquier hueco de error o drift), `unknown` (reservado).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-repro-audit-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-repro-audit-flow-v5-light.svg" width="100%" alt="dsh-repro-audit estructura: un escaneo acotado y de solo lectura recoge el commit de git y el estado sucio, lockfiles, fijaciones de entorno, hashes de datos y figuras, semillas y comandos; el manifiesto registra artefactos y huecos y deriva un nivel; un nuevo escaneo compara con el manifiesto los artefactos cambiados, desaparecidos o añadidos y renderiza un informe Markdown + SARIF; el veredicto queda en el revisor">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-flow-v5-light.svg" width="100%" alt="dsh-repro-audit estructura: un escaneo acotado y de solo lectura recoge el commit de git y el estado sucio, lockfiles, fijaciones de entorno, hashes de datos y figuras, semillas y comandos; el manifiesto registra artefactos y huecos y deriva un nivel; un nuevo escaneo compara con el manifiesto los artefactos cambiados, desaparecidos o añadidos y renderiza un informe Markdown + SARIF; el veredicto queda en el revisor">
 </picture>
 
 *Estructura: escanear → registrar → comprobar; `gaps[]` y `level` son las dos salidas, y un artefacto cambiado o desaparecido es un hallazgo de drift, no un fallo del análisis. Las etiquetas de token dentro del diagrama son los nombres reales de las herramientas, los códigos de hueco y los campos, así que la misma imagen sirve para los cinco idiomas.*
@@ -113,7 +113,7 @@ Directorios ignorados: `.git`, `node_modules`, `.venv`, `dist`, `build`, `target
 
 ## Evaluación
 
-![dsh-repro-audit benchmark: una ejecución real sobre el conjunto congelado de 10 casos sintéticos de reproducibilidad — 10/10 casos pasan, precisión de nivel 10/10, precisión y exhaustividad de huecos 1.000, detección de drift y hallazgo de drift exacto 3/3](docs/assets/dsh-repro-audit-demo.gif)
+![dsh-repro-audit benchmark: una ejecución real sobre el conjunto congelado de 10 casos sintéticos de reproducibilidad — 10/10 casos pasan, precisión de nivel 10/10, precisión y exhaustividad de huecos 1.000, detección de drift y hallazgo de drift exacto 3/3](https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-demo.gif)
 
 *Animado: la stdout real del adaptador del benchmark — un `mkdtemp` nuevo por receta, fixtures git aislados, drift aplicado después del manifiesto, sin red (reejecutado el 2026-11-21).*
 

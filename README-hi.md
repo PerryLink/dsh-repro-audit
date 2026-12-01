@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-repro-audit-hero-en-dark.webp">
-  <img src="docs/assets/dsh-repro-audit-hero-en-light.webp" width="100%" alt="dsh-repro-audit: बेंचमार्क के तीन असली केस — repro-0001 reproducible और 0 lacuna, repro-0002 partial और dirty_worktree, no_seed, repro-0008 जिसमें data/input.csv बदलने से drift है; दाईं ओर दस lacuna कोड और तीन drift निष्कर्ष, नीचे यह टिप्पणी कि manifest केवल यह साबित करता है कि बाइट्स मौजूद थे, यह नहीं कि विश्लेषण सही है">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-hero-en-light.webp" width="100%" alt="dsh-repro-audit: बेंचमार्क के तीन असली केस — repro-0001 reproducible और 0 lacuna, repro-0002 partial और dirty_worktree, no_seed, repro-0008 जिसमें data/input.csv बदलने से drift है; दाईं ओर दस lacuna कोड और तीन drift निष्कर्ष, नीचे यह टिप्पणी कि manifest केवल यह साबित करता है कि बाइट्स मौजूद थे, यह नहीं कि विश्लेषण सही है">
 </picture>
 
 # dsh-repro-audit
@@ -29,8 +29,8 @@
 स्तर: `reproducible` (कोई error/warning lacuna नहीं), `partial` (केवल warning), `not_reproducible` (कोई error lacuna या drift), `unknown` (आरक्षित)।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-repro-audit-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-repro-audit-flow-v5-light.svg" width="100%" alt="dsh-repro-audit संरचना: एक सीमित केवल-पढ़ने वाली स्कैन git commit और गंदी स्थिति, lockfile, पर्यावरण पिन, डेटा और चित्र हैश, seed और कमांड एकत्र करती है; manifest artifact और lacuna दर्ज करके स्तर निकालता है; दोबारा स्कैन manifest से तुलना करके बदले, गायब या जुड़े artifact बताता है और Markdown + SARIF रिपोर्ट रेंडर करता है; अंतिम निर्णय समीक्षक के पास रहता है">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-flow-v5-light.svg" width="100%" alt="dsh-repro-audit संरचना: एक सीमित केवल-पढ़ने वाली स्कैन git commit और गंदी स्थिति, lockfile, पर्यावरण पिन, डेटा और चित्र हैश, seed और कमांड एकत्र करती है; manifest artifact और lacuna दर्ज करके स्तर निकालता है; दोबारा स्कैन manifest से तुलना करके बदले, गायब या जुड़े artifact बताता है और Markdown + SARIF रिपोर्ट रेंडर करता है; अंतिम निर्णय समीक्षक के पास रहता है">
 </picture>
 
 *संरचना: स्कैन → दर्ज → जाँच; `gaps[]` और `level` दो आउटपुट हैं, और बदला या गायब artifact drift निष्कर्ष है, विश्लेषण की विफलता नहीं। डायग्राम के अंदर टोकन लेबल असली टूल, lacuna कोड और फ़ील्ड नाम हैं, इसलिए एक ही चित्र पाँचों भाषाओं के लिए काम आता है।*
@@ -113,7 +113,7 @@ dsh --profile <name> --dump-config | grep dsh-repro-audit
 
 ## मूल्यांकन
 
-![dsh-repro-audit बेंचमार्क: 10 फ़्रोज़न सिंथेटिक पुनरुत्पादन-क्षमता केसों पर एक असली रन — 10/10 केस पास, स्तर सटीकता 10/10, lacuna precision और recall 1.000, drift पहचान और सटीक drift निष्कर्ष 3/3](docs/assets/dsh-repro-audit-demo.gif)
+![dsh-repro-audit बेंचमार्क: 10 फ़्रोज़न सिंथेटिक पुनरुत्पादन-क्षमता केसों पर एक असली रन — 10/10 केस पास, स्तर सटीकता 10/10, lacuna precision और recall 1.000, drift पहचान और सटीक drift निष्कर्ष 3/3](https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-demo.gif)
 
 *एनिमेटेड: बेंचमार्क एडाप्टर का असली stdout — प्रति रेसिपी एक नया `mkdtemp`, अलग git फ़िक्सचर, manifest के बाद drift लागू, कोई नेटवर्क नहीं (2026-11-21 को दोबारा चलाया गया)।*
 

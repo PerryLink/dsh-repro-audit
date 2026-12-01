@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-repro-audit-hero-en-dark.webp">
-  <img src="docs/assets/dsh-repro-audit-hero-en-light.webp" width="100%" alt="dsh-repro-audit: três casos reais do benchmark — repro-0001 reproducible com 0 lacunas, repro-0002 partial com dirty_worktree e no_seed, repro-0008 com data/input.csv alterado como drift; à direita, os dez códigos de lacuna e os três achados de drift, abaixo a nota de que um manifesto prova que os bytes existiam, não que a análise esteja correta">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-hero-en-light.webp" width="100%" alt="dsh-repro-audit: três casos reais do benchmark — repro-0001 reproducible com 0 lacunas, repro-0002 partial com dirty_worktree e no_seed, repro-0008 com data/input.csv alterado como drift; à direita, os dez códigos de lacuna e os três achados de drift, abaixo a nota de que um manifesto prova que os bytes existiam, não que a análise esteja correta">
 </picture>
 
 # dsh-repro-audit
@@ -29,8 +29,8 @@
 Níveis: `reproducible` (sem lacuna de erro/aviso), `partial` (apenas avisos), `not_reproducible` (qualquer lacuna de erro ou drift), `unknown` (reservado).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-repro-audit-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-repro-audit-flow-v5-light.svg" width="100%" alt="dsh-repro-audit estrutura: uma varredura limitada e somente leitura coleta o commit do git e o estado sujo, lockfiles, fixações de ambiente, hashes de dados e figuras, sementes e comandos; o manifesto registra artefatos e lacunas e deriva um nível; uma nova varredura compara com o manifesto os artefatos alterados, ausentes ou adicionados e renderiza um relatório Markdown + SARIF; o veredito fica com o revisor">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-flow-v5-light.svg" width="100%" alt="dsh-repro-audit estrutura: uma varredura limitada e somente leitura coleta o commit do git e o estado sujo, lockfiles, fixações de ambiente, hashes de dados e figuras, sementes e comandos; o manifesto registra artefatos e lacunas e deriva um nível; uma nova varredura compara com o manifesto os artefatos alterados, ausentes ou adicionados e renderiza um relatório Markdown + SARIF; o veredito fica com o revisor">
 </picture>
 
 *Estrutura: varrer → registrar → verificar; `gaps[]` e `level` são as duas saídas, e um artefato alterado ou ausente é um achado de drift, não uma falha da análise. Os rótulos de token dentro do diagrama são os nomes reais das ferramentas, dos códigos de lacuna e dos campos, então a mesma imagem serve aos cinco idiomas.*
@@ -113,7 +113,7 @@ Diretórios ignorados: `.git`, `node_modules`, `.venv`, `dist`, `build`, `target
 
 ## Avaliação
 
-![dsh-repro-audit benchmark: uma execução real sobre o conjunto congelado de 10 casos sintéticos de reprodutibilidade — 10/10 casos passam, precisão de nível 10/10, precisão e recall de lacunas 1.000, detecção de drift e achado de drift exato 3/3](docs/assets/dsh-repro-audit-demo.gif)
+![dsh-repro-audit benchmark: uma execução real sobre o conjunto congelado de 10 casos sintéticos de reprodutibilidade — 10/10 casos passam, precisão de nível 10/10, precisão e recall de lacunas 1.000, detecção de drift e achado de drift exato 3/3](https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-demo.gif)
 
 *Animado: a stdout real do adaptador do benchmark — um `mkdtemp` novo por receita, fixtures git isolados, drift aplicado depois do manifesto, sem rede (reexecutado em 2026-11-21).*
 

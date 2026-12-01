@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-repro-audit-hero-en-dark.webp">
-  <img src="docs/assets/dsh-repro-audit-hero-en-light.webp" width="100%" alt="dsh-repro-audit: three real benchmark cases — repro-0001 reproducible with 0 gaps, repro-0002 partial with dirty_worktree and no_seed, repro-0008 with changed data/input.csv as drift; on the right the ten gap codes and the three drift findings, below the note that a manifest proves bytes existed, not that the analysis is correct">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-hero-en-light.webp" width="100%" alt="dsh-repro-audit: three real benchmark cases — repro-0001 reproducible with 0 gaps, repro-0002 partial with dirty_worktree and no_seed, repro-0008 with changed data/input.csv as drift; on the right the ten gap codes and the three drift findings, below the note that a manifest proves bytes existed, not that the analysis is correct">
 </picture>
 
 # dsh-repro-audit
@@ -31,8 +31,8 @@
 Levels: `reproducible` (no error/warning gap), `partial` (warnings only), `not_reproducible` (any error gap or drift), `unknown` (reserved).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-repro-audit-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-repro-audit-flow-v5-light.svg" width="100%" alt="dsh-repro-audit structure: a read-only bounded scan collects git commit and dirty state, lockfiles, environment pins, data and figure hashes, seeds and run commands; the manifest records artifacts and gaps and derives a level; a re-scan compares against the manifest for changed, missing or added artifacts and renders a Markdown + SARIF report card; the verdict stays with the reviewer">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-flow-v5-light.svg" width="100%" alt="dsh-repro-audit structure: a read-only bounded scan collects git commit and dirty state, lockfiles, environment pins, data and figure hashes, seeds and run commands; the manifest records artifacts and gaps and derives a level; a re-scan compares against the manifest for changed, missing or added artifacts and renders a Markdown + SARIF report card; the verdict stays with the reviewer">
 </picture>
 
 *Structure: scan → record → check; `gaps[]` and `level` are the two outputs, and a changed or missing artifact is a drift finding rather than a failure of the analysis. The token labels inside the diagram are the real tool, gap and field names, so the same picture serves all five languages.*
@@ -121,7 +121,7 @@ Ignored directories: `.git`, `node_modules`, `.venv`, `dist`, `build`, `target`,
 
 ## Evaluation
 
-![dsh-repro-audit benchmark: a real run over the frozen 10-case synthetic reproducibility dataset — 10/10 cases pass, level accuracy 10/10, gap precision and recall 1.000, drift detection and exact drift finding 3/3](docs/assets/dsh-repro-audit-demo.gif)
+![dsh-repro-audit benchmark: a real run over the frozen 10-case synthetic reproducibility dataset — 10/10 cases pass, level accuracy 10/10, gap precision and recall 1.000, drift detection and exact drift finding 3/3](https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-demo.gif)
 
 *Animated: the benchmark adapter's real stdout — one fresh `mkdtemp` per recipe case, isolated git fixtures, drift applied after the manifest, no network (re-run 2026-11-21).*
 

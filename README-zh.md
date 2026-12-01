@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-repro-audit-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-repro-audit-hero-zh-light.webp" width="100%" alt="dsh-repro-audit 配图：三组真实 bench 用例 —— repro-0001 为 reproducible 且 0 个缺口，repro-0002 为 partial 且带 dirty_worktree、no_seed，repro-0008 的记录数据 data/input.csv 被修改而构成漂移；右侧是十种缺口代码与三条漂移发现，下方说明清单只能证明字节存在，不能证明分析正确">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-hero-zh-light.webp" width="100%" alt="dsh-repro-audit 配图：三组真实 bench 用例 —— repro-0001 为 reproducible 且 0 个缺口，repro-0002 为 partial 且带 dirty_worktree、no_seed，repro-0008 的记录数据 data/input.csv 被修改而构成漂移；右侧是十种缺口代码与三条漂移发现，下方说明清单只能证明字节存在，不能证明分析正确">
 </picture>
 
 # dsh-repro-audit
@@ -29,8 +29,8 @@
 级别：`reproducible`（没有 error/warning 级缺口）、`partial`（只有 warning）、`not_reproducible`（存在任何 error 级缺口或漂移）、`unknown`（保留）。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-repro-audit-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-repro-audit-flow-v5-light.svg" width="100%" alt="dsh-repro-audit 结构图：有界只读扫描收集 git commit 与脏状态、lockfile、环境钉、数据与图表哈希、seed 与运行命令；清单记录产物与缺口并推导级别；重新扫描后与清单比对，抓出变化、缺失或新增的产物，渲染为 Markdown + SARIF 报告卡；结论留给审阅人">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-flow-v5-light.svg" width="100%" alt="dsh-repro-audit 结构图：有界只读扫描收集 git commit 与脏状态、lockfile、环境钉、数据与图表哈希、seed 与运行命令；清单记录产物与缺口并推导级别；重新扫描后与清单比对，抓出变化、缺失或新增的产物，渲染为 Markdown + SARIF 报告卡；结论留给审阅人">
 </picture>
 
 *结构：扫描 → 记录 → 核对；`gaps[]` 与 `level` 是两条输出，产物变化或缺失属于漂移发现，而不是分析失败。图内只有工具名、缺口代码与字段名，五语共用同一张结构图。*
@@ -113,7 +113,7 @@ dsh --profile <name> --dump-config | grep dsh-repro-audit
 
 ## 评测
 
-![dsh-repro-audit 基准评测：10 组冻结合成可复现性用例的真实运行 —— 10/10 全部通过，级别准确率 10/10，缺口 precision / recall 均 1.000，漂移检出与漂移发现完全匹配 3/3](docs/assets/dsh-repro-audit-demo.gif)
+![dsh-repro-audit 基准评测：10 组冻结合成可复现性用例的真实运行 —— 10/10 全部通过，级别准确率 10/10，缺口 precision / recall 均 1.000，漂移检出与漂移发现完全匹配 3/3](https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-demo.gif)
 
 *动图是基准适配器的真实 stdout —— 每组 recipe 用全新的 `mkdtemp`，git 夹具相互隔离，漂移在清单记录之后施加，不联网（2026-11-21 复跑）。*
 
