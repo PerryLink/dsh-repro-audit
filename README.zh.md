@@ -11,7 +11,7 @@
 
 *有界、只读的扫描：记录 commit、lockfile、环境、数据哈希、图表、seed 与运行命令；对照这份记录做漂移检查；生成可直接交给评审的报告卡。*
 
-[English](README.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+[English](README.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-brightgreen.svg)]()
