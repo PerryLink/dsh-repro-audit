@@ -172,12 +172,6 @@ pnpm run bench:repro        # ../dsh-research-bench/data/repro पढ़ता �
 
 Apache-2.0. रनटाइम पर कोई तृतीय-पक्ष कोड नहीं।
 
-## संगतता
-
-- DeepSeek Harness: `dsh-v0.3.0-rc.1` (2026-12-13 को सत्यापित)
-- Node और रनटाइम आवश्यकताएँ: `package.json#engines` देखें; होस्ट अनुबंध `docs/compatibility.md` में
-
-
 ## परिवार और आभार
 
 <details>
