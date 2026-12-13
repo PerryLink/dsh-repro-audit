@@ -113,7 +113,7 @@ Directorios ignorados: `.git`, `node_modules`, `.venv`, `dist`, `build`, `target
 
 ## Evaluación
 
-![dsh-repro-audit benchmark: una ejecución real sobre el conjunto congelado de 10 casos sintéticos de reproducibilidad — 10/10 casos pasan, precisión de nivel 10/10, precisión y exhaustividad de huecos 1.000, detección de drift y hallazgo de drift exacto 3/3](https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-demo.gif)
+![dsh-repro-audit benchmark: una mockup ilustrativo (salida real renderizada) sobre el conjunto congelado de 10 casos sintéticos de reproducibilidad — 10/10 casos pasan, precisión de nivel 10/10, precisión y exhaustividad de huecos 1.000, detección de drift y hallazgo de drift exacto 3/3](https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-demo.gif)
 
 *Animado: la stdout real del adaptador del benchmark — un `mkdtemp` nuevo por receta, fixtures git aislados, drift aplicado después del manifiesto, sin red (reejecutado el 2026-11-21).*
 

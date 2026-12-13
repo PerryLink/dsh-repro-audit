@@ -113,7 +113,7 @@ dsh --profile <name> --dump-config | grep dsh-repro-audit
 
 ## मूल्यांकन
 
-![dsh-repro-audit बेंचमार्क: 10 फ़्रोज़न सिंथेटिक पुनरुत्पादन-क्षमता केसों पर एक असली रन — 10/10 केस पास, स्तर सटीकता 10/10, lacuna precision और recall 1.000, drift पहचान और सटीक drift निष्कर्ष 3/3](https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-demo.gif)
+![dsh-repro-audit बेंचमार्क: 10 फ़्रोज़न सिंथेटिक पुनरुत्पादन-क्षमता केसों पर एक इलस्ट्रेटिव मॉकअप — 10/10 केस पास, स्तर सटीकता 10/10, lacuna precision और recall 1.000, drift पहचान और सटीक drift निष्कर्ष 3/3](https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-demo.gif)
 
 *एनिमेटेड: बेंचमार्क एडाप्टर का असली stdout — प्रति रेसिपी एक नया `mkdtemp`, अलग git फ़िक्सचर, manifest के बाद drift लागू, कोई नेटवर्क नहीं (2026-11-21 को दोबारा चलाया गया)।*
 

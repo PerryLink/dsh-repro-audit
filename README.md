@@ -7,7 +7,7 @@
 
 # dsh-repro-audit
 
-当前版本 `0.1.10`。
+当前版本 `0.1.11`。
 
 **Would someone else be able to reproduce this analysis — and has anything drifted since you recorded it?**
 
@@ -122,6 +122,8 @@ Ignored directories: `.git`, `node_modules`, `.venv`, `dist`, `build`, `target`,
 ## Evaluation
 
 ![dsh-repro-audit benchmark: a real run over the frozen 10-case synthetic reproducibility dataset — 10/10 cases pass, level accuracy 10/10, gap precision and recall 1.000, drift detection and exact drift finding 3/3](https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-demo.gif)
+
+*Illustrative mockup — frames rendered from the real command output; not a screenshot.*
 
 *Animated: the benchmark adapter's real stdout — one fresh `mkdtemp` per recipe case, isolated git fixtures, drift applied after the manifest, no network (re-run 2026-11-21).*
 
