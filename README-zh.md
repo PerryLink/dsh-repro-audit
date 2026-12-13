@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-hero-zh-light.webp" width="100%" alt="dsh-repro-audit 配图：三组真实 bench 用例 —— repro-0001 为 reproducible 且 0 个缺口，repro-0002 为 partial 且带 dirty_worktree、no_seed，repro-0008 的记录数据 data/input.csv 被修改而构成漂移；右侧是十种缺口代码与三条漂移发现，下方说明清单只能证明字节存在，不能证明分析正确">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-tool-card-2026-12-13.png" width="100%" alt="dsh-repro-audit 真实工具结果卡片：DeepSeek Harness Web UI 中 repro_card 工具调用展开后的输入参数与工具真实返回的输出">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>repro_card</code> 工具结果的真实渲染——输入就是本仓本身（只读、有界扫描，记录存 `/tmp`），输出是工具真实生成的报告卡：等级 partial、19 个 artifact、`no_environment` 缺口、git 提交与哈希清单，并附同轮 repro_check 的无漂移结论。会话由真实工具输出构造成 fixture 再交给宿主读取并渲染，非示意图。</sub>
 
 # dsh-repro-audit
+
+当前版本 `0.1.14`。
 
 **别人能复现这项分析吗 —— 以及从你记录至今，有没有东西发生漂移？**
 
@@ -112,6 +113,8 @@ dsh --profile <name> --dump-config | grep dsh-repro-audit
 - `git` 以固定的只读参数运行，5 秒超时，并启用 `windowsHide`；不经 shell。仓库本地的 fsmonitor hook 被禁用（`-c core.fsmonitor=false`），`GIT_OPTIONAL_LOCKS=0` 阻止 `git status` 刷新/写入索引；继承来的 `GIT_*` 变量会被清除，因此 `git -C <root>` 无法被重定向到另一个仓库。
 
 ## 评测
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-repro-audit-tool-card-2026-12-13.png`：工具的真实输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH dsh-v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；本仓无 `samples/quickstart`，输入来源与构造说明逐仓记在 `capture.json` 的 `input_constructed`/`input_note` 与同批 `spec-<repo>.json`；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用，均为示意图。
 
 ![dsh-repro-audit 基准评测：10 组冻结合成可复现性用例的真实运行 —— 10/10 全部通过，级别准确率 10/10，缺口 precision / recall 均 1.000，漂移检出与漂移发现完全匹配 3/3](https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-demo.gif)
 

@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-hero-en-light.webp" width="100%" alt="dsh-repro-audit: três casos reais do benchmark — repro-0001 reproducible com 0 lacunas, repro-0002 partial com dirty_worktree e no_seed, repro-0008 com data/input.csv alterado como drift; à direita, os dez códigos de lacuna e os três achados de drift, abaixo a nota de que um manifesto prova que os bytes existiam, não que a análise esteja correta">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado de dsh-repro-audit: a chamada repro_card expandida na interface web do DeepSeek Harness, com os argumentos de entrada e a saída real da ferramenta">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): renderização da interface web do resultado de <code>repro_card</code> — a entrada é este próprio repositório (varrimento só de leitura e limitado, registo em /tmp), e a saída é o cartão de relatório real da ferramenta: nível partial, 19 artefactos, a lacuna no_environment, o commit git e a tabela de hashes, mais o relatório de deriva limpo do repro_check do mesmo turno. A sessão é um fixture construído a partir da saída real da ferramenta e carregado pelo host, não um mockup.</sub>
 
 # dsh-repro-audit
+
+Versão atual `0.1.14`.
 
 **Outra pessoa conseguiria reproduzir esta análise — e algo mudou desde que você a registrou?**
 
@@ -112,6 +113,8 @@ Diretórios ignorados: `.git`, `node_modules`, `.venv`, `dist`, `build`, `target
 - O `git` roda com argumentos fixos de somente leitura, timeout de 5 s e `windowsHide`; sem shell. Ganchos fsmonitor locais do repositório são desativados (`-c core.fsmonitor=false`) e `GIT_OPTIONAL_LOCKS=0` impede que `git status` atualize/escreva o índice; variáveis `GIT_*` herdadas são removidas para que `git -C <root>` não possa ser redirecionado para outro repositório.
 
 ## Avaliação
+
+O hero do README é agora uma **captura real do cartão de resultado da ferramenta**, `docs/assets/dsh-repro-audit-tool-card-2026-12-13.png`: a saída real da ferramenta foi transformada por `make-session.mjs` numa sessão fixture v4 validada pelo host, renderizada pela interface web do DSH dsh-v0.3.0-rc.1 num `DSH_HOME` isolado e capturada com Playwright (2026-12-13; este repositório não inclui `samples/quickstart`, pelo que cada captura regista a origem da sua entrada em `input_constructed`/`input_note` no `capture.json` e no `spec-<repo>.json` do lote; pipeline de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Os banners hero antigos gerados, o diagrama de fluxo e as imagens de demonstração permanecem em `docs/assets/` para ligações externas e continuam a ser mockups ilustrativos.
 
 ![dsh-repro-audit benchmark: uma mockup ilustrativo (saída real renderizada) sobre o conjunto congelado de 10 casos sintéticos de reprodutibilidade — 10/10 casos passam, precisão de nível 10/10, precisão e recall de lacunas 1.000, detecção de drift e achado de drift exato 3/3](https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-demo.gif)
 

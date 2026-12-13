@@ -1,0 +1,63 @@
+{
+  "schema": "dsh-capture/v1",
+  "repository": "dsh-repro-audit",
+  "storyboard": [
+    "$ node 00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-y/scripts/gen-specs-y.mjs",
+    "$ node 00-live/fleet-2026-12-13/assets/toolview-capture/build-sessions.mjs <DSH_HOME>/sessions fixtures-y/spec-dsh-repro-audit.json"
+  ],
+  "commands": [
+    "node 00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-y/scripts/gen-specs-y.mjs",
+    "node 00-live/fleet-2026-12-13/assets/toolview-capture/build-sessions.mjs <DSH_HOME>/sessions fixtures-y/spec-dsh-repro-audit.json"
+  ],
+  "renderer": "fixtures-y/scripts/gen-specs-y.mjs + fixtures-y/scripts/capture-real-y.mjs (toolview pipeline)",
+  "size": {
+    "hero": "1280x720",
+    "gif": "960x540",
+    "gifSeconds": 4
+  },
+  "illustrative": true,
+  "illustrativeNote": "Images under docs/assets labelled illustrative are mockups rendered from real command output. The hero image is now a REAL tool-result-card screenshot captured by the toolview pipeline (00-live/fleet-2026-12-13/assets/toolview-capture/README.md): a fixture session built from the tool's real output, rendered by the live DSH dsh-v0.3.0-rc.1 Web UI and captured with Playwright. Because these repositories ship no samples/quickstart, each capture records its input origin in capture.json as input_constructed: true plus an input_note.",
+  "realCaptures": [
+    {
+      "path": "docs/assets/dsh-repro-audit-tool-card-2026-12-13.png",
+      "kind": "tool-result-card",
+      "real": true,
+      "illustrative": false,
+      "input_constructed": true,
+      "dsh_version": "dsh-v0.3.0-rc.1",
+      "captured_at": "2026-12-13T14:19:23.005Z",
+      "viewport": "1440x900",
+      "browser": "Chromium headless 149.0.7827.55 via Playwright 1.61.1 (--no-sandbox)",
+      "session_id": "toolview-repro-audit-20261213",
+      "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-y/toolview-repro-audit-20261213/session.v4.jsonl",
+      "tool": "repro_card",
+      "spec_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-y/spec-dsh-repro-audit.json",
+      "session_builder": "make-session.mjs (validate via shipped v4 reader restoreReleasedV4Artifact, then write session.v4.jsonl under an isolated DSH_HOME)",
+      "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-y/scripts/capture-real-y.mjs <token-url-file> toolview-repro-audit-20261213 repro_card docs/assets/dsh-repro-audit-tool-card-2026-12-13.png facts.json",
+      "pipeline_doc": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+      "selectors": {
+        "tool_card": "[data-tool=\"repro_card\"]",
+        "card_state_ok": "[data-tool=\"repro_card\"][data-state=\"ok\"]",
+        "expand_turn_process": "button[data-turn-process]",
+        "expand_tool_group": "button[data-process-activity]",
+        "expand_card": "[data-tool=\"repro_card\"] [data-disclosure-row]"
+      },
+      "input_note": "The repository ships no samples/quickstart. The tool input is the repository itself: repro_manifest runs its real read-only bounded scan of this clean working tree (record store under /tmp), repro_check consumes that real manifest, and repro_card renders it. No input was constructed beyond choosing the default workspace root; the outputs are the tools' genuine render() text.",
+      "assertions": [
+        "the fixture session declares 3 real tool calls (repro_manifest on this repo → repro_check on that manifest → repro_card on manifest + drift); the capture expands the [data-tool=\"repro_card\"] card",
+        "card data-state == \"ok\"; the turn activity group \"tools\" (\"已调用工具\") is expanded",
+        "card innerText contains \"repro_card\" and the real manifest object (manifestVersion 1, generator dsh-repro-audit, version 0.1.13 at capture time)",
+        "output is the tool's real render() text starting \"# Reproducibility manifest\", with \"**Level:** `partial`\", the real git commit 10e1ce5ad451b37feb1cc839caed6099fb2aba92 and the \"warning | no_environment\" gap row",
+        "the same fixture session contains the real repro_manifest output (\"partial — 19 artifact(s), 0 error gap(s), 1 warning(s)\") and repro_check output (\"partial — 0 drift finding(s)\"), and the card ends with \"# Reproducibility drift check\" / \"No artifact changed, disappeared or appeared since the manifest.\"",
+        "input construction recorded: the scan target is the repository itself (read-only, bounded; record store under /tmp); the repository ships no samples/quickstart",
+        "zero page errors; viewport 1440x900; PNG <= 400 KB"
+      ],
+      "image_sha256": "34ac8638c0fe8d32c75eaff2c9b46adf3b7c2517fcf742b7a482aa796f6e8dfb",
+      "image_bytes": 109346,
+      "version": "0.1.14",
+      "alt": "dsh-repro-audit real tool-result card: the repro_card call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine output",
+      "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the repro_card tool result from a fixture session built with the plugin's real output. The manifest is a real read-only scan of this repository itself: level partial, 19 artifacts (git commit 10e1ce5, pnpm-lock.yaml, data, figures, seeds and package.json commands), and the no_environment warning gap; the card ends with the same turn's real repro_check drift report (level partial, \"No artifact changed, disappeared or appeared since the manifest.\"). The same turn made real repro_manifest and repro_check calls. Not a mockup; a manifest proves that these bytes existed, not that the analysis is correct."
+    }
+  ],
+  "heroRealCapture": "docs/assets/dsh-repro-audit-tool-card-2026-12-13.png"
+}

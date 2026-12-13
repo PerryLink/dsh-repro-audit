@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-hero-en-light.webp" width="100%" alt="dsh-repro-audit: बेंचमार्क के तीन असली केस — repro-0001 reproducible और 0 lacuna, repro-0002 partial और dirty_worktree, no_seed, repro-0008 जिसमें data/input.csv बदलने से drift है; दाईं ओर दस lacuna कोड और तीन drift निष्कर्ष, नीचे यह टिप्पणी कि manifest केवल यह साबित करता है कि बाइट्स मौजूद थे, यह नहीं कि विश्लेषण सही है">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-tool-card-2026-12-13.png" width="100%" alt="dsh-repro-audit का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में repro_card कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और टूल का वास्तविक आउटपुट">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>repro_card</code> टूल-परिणाम का Web UI रेंडर — इनपुट यही रिपॉज़िटरी है (केवल-पढ़ने वाला सीमित स्कैन, रिकॉर्ड /tmp में), और आउटपुट टूल का वास्तविक रिपोर्ट कार्ड है: स्तर partial, 19 artifacts, no_environment गैप, git कमिट और हैश तालिका, साथ ही उसी टर्न की repro_check की बिना-ड्रिफ्ट रिपोर्ट। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-repro-audit
+
+वर्तमान संस्करण `0.1.14`।
 
 **क्या कोई और इस विश्लेषण को दोबारा बना सकेगा — और जब से आपने इसे दर्ज किया, कुछ बदला है?**
 
@@ -112,6 +113,8 @@ dsh --profile <name> --dump-config | grep dsh-repro-audit
 - `git` निश्चित केवल-पढ़ने वाले आर्ग्युमेंट, 5 s timeout और `windowsHide` के साथ चलता है; कोई shell नहीं। रिपॉज़िटरी-स्थानीय fsmonitor hooks बंद रहते हैं (`-c core.fsmonitor=false`) और `GIT_OPTIONAL_LOCKS=0` `git status` को इंडेक्स रिफ़्रेश/लिखने से रोकता है; विरासत में मिले `GIT_*` वेरिएबल हटा दिए जाते हैं ताकि `git -C <root>` किसी दूसरी रिपॉज़िटरी की ओर न मोड़ा जा सके।
 
 ## मूल्यांकन
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-repro-audit-tool-card-2026-12-13.png`: टूल का वास्तविक आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH dsh-v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; इस रिपॉज़िटरी में `samples/quickstart` नहीं है, इसलिए प्रत्येक कैप्चर अपने इनपुट का स्रोत `capture.json` और बैच के `spec-<repo>.json` में `input_constructed`/`input_note` के रूप में दर्ज करता है; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं और इलस्ट्रेटिव mockups ही हैं।
 
 ![dsh-repro-audit बेंचमार्क: 10 फ़्रोज़न सिंथेटिक पुनरुत्पादन-क्षमता केसों पर एक इलस्ट्रेटिव मॉकअप — 10/10 केस पास, स्तर सटीकता 10/10, lacuna precision और recall 1.000, drift पहचान और सटीक drift निष्कर्ष 3/3](https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-demo.gif)
 

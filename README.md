@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-hero-en-light.webp" width="100%" alt="dsh-repro-audit: three real benchmark cases — repro-0001 reproducible with 0 gaps, repro-0002 partial with dirty_worktree and no_seed, repro-0008 with changed data/input.csv as drift; on the right the ten gap codes and the three drift findings, below the note that a manifest proves bytes existed, not that the analysis is correct">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-tool-card-2026-12-13.png" width="100%" alt="dsh-repro-audit real tool-result card: the repro_card call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine output">
+
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>repro_card</code> tool result — the input is this repository itself (read-only bounded scan, record store under /tmp), and the output is the tool's genuine report card: level partial, 19 artifacts, the no_environment gap, the git commit and hash table, plus the same turn's clean repro_check drift report. The session is a fixture built from the real tool output and loaded by the host, not a mockup.</sub>
 
 # dsh-repro-audit
 
-当前版本 `0.1.11`。
+当前版本 `0.1.14`。
 
 **Would someone else be able to reproduce this analysis — and has anything drifted since you recorded it?**
 
@@ -120,6 +119,8 @@ Ignored directories: `.git`, `node_modules`, `.venv`, `dist`, `build`, `target`,
   redirected to another repository.
 
 ## Evaluation
+
+The README hero is now a **real tool-result-card screenshot**, `docs/assets/dsh-repro-audit-tool-card-2026-12-13.png`: the tool's genuine output was turned by `make-session.mjs` into a host-validated v4 session fixture, rendered by the DSH dsh-v0.3.0-rc.1 Web UI in an isolated `DSH_HOME`, and captured with Playwright (2026-12-13; this repository ships no `samples/quickstart`, so each capture records where its input comes from under `input_constructed`/`input_note` in `capture.json` and in the batch `spec-<repo>.json`; capture pipeline: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). The generated older hero, flow and demo images stay in `docs/assets/` for external links and remain illustrative mockups.
 
 ![dsh-repro-audit benchmark: a real run over the frozen 10-case synthetic reproducibility dataset — 10/10 cases pass, level accuracy 10/10, gap precision and recall 1.000, drift detection and exact drift finding 3/3](https://raw.githubusercontent.com/PerryLink/dsh-repro-audit/main/docs/assets/dsh-repro-audit-demo.gif)
 
