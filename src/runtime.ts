@@ -72,7 +72,7 @@ export async function gitEvidence(root: string): Promise<GitEvidence> {
   for (const [key, value] of Object.entries(process.env)) {
     if (!key.startsWith('GIT_')) gitEnv[key] = value
   }
-  const run = async (args: string[]): Promise<string | undefined> => {
+  const run = async (args: string[]): Promise<{ stdout?: string; error?: string }> => {
     try {
       const { stdout } = await execFileAsync('git', ['-C', root, '-c', 'core.fsmonitor=false', ...args], {
         timeout: 5000,
@@ -82,19 +82,21 @@ export async function gitEvidence(root: string): Promise<GitEvidence> {
         // fsmonitor hook is an arbitrary command; disable both.
         env: gitEnv,
       })
-      return stdout.trim()
-    } catch {
-      return undefined
+      return { stdout: stdout.trim() }
+    } catch (error) {
+      return { error: error instanceof Error ? error.message : String(error) }
     }
   }
   const commit = await run(['rev-parse', 'HEAD'])
-  if (commit === undefined) return { error: 'not a git repository or no commit' }
+  if (commit.stdout === undefined) return { error: 'not a git repository or no commit' }
   const branch = await run(['rev-parse', '--abbrev-ref', 'HEAD'])
   const status = await run(['status', '--porcelain'])
   return {
-    commit,
-    ...(branch === undefined || branch === 'HEAD' ? {} : { branch }),
-    dirty: status !== undefined && status !== '',
+    commit: commit.stdout,
+    ...(branch.stdout === undefined || branch.stdout === 'HEAD' ? {} : { branch: branch.stdout }),
+    ...(status.stdout === undefined
+      ? { statusError: status.error ?? 'git status failed' }
+      : { dirty: status.stdout !== '' }),
   }
 }
 

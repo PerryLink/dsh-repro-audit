@@ -58,6 +58,12 @@ describe('scan', () => {
     expect(scan.runtimes.node).toBe('24')
   })
 
+  it('reads a single-quoted requires-python value from pyproject.toml', async () => {
+    await writeFile(path.join(root, 'pyproject.toml'), "[project]\nrequires-python = '>=3.11'\n", 'utf8')
+    const scan = await scanProject(root)
+    expect(scan.runtimes.python).toBe('>=3.11')
+  })
+
   it('skips node_modules and reports symlinks without following them', async () => {
     await mkdir(path.join(root, 'node_modules', 'x'), { recursive: true })
     await writeFile(path.join(root, 'node_modules', 'x', 'index.js'), 'secret', 'utf8')
@@ -73,6 +79,12 @@ describe('scan', () => {
     expect(scan.files.some(file => file.path.startsWith('node_modules'))).toBe(false)
     expect(scan.warnings).toContain('symlink skipped: linked.csv')
     expect(scan.files.some(file => file.path === 'linked.csv')).toBe(false)
+  })
+
+  it('records every seed literal on one line', async () => {
+    await writeFile(path.join(root, 'multi.py'), 'np.random.seed(1); random_state=2\n', 'utf8')
+    const scan = await scanProject(root)
+    expect(scan.seeds.filter(seed => seed.path === 'multi.py').map(seed => seed.value).sort()).toEqual([1, 2])
   })
 
   it('ignores paths given through a symlinked alias (canonicalisation)', async () => {
@@ -153,6 +165,18 @@ describe('manifest', () => {
     const scan = await scanProject(root)
     const manifest = buildManifest({ rootId: 'fixture', generatedAt: AT, scan, git: await gitEvidence(root) })
     expect(manifest.git.dirty).toBe(true)
+    expect(manifest.level).toBe('partial')
+  })
+
+  it('does not report a clean worktree when git status fails', async () => {
+    await writeFile(path.join(root, '.git', 'index'), 'not a valid index', 'utf8')
+    const evidence = await gitEvidence(root)
+    expect(evidence.commit).toBeDefined()
+    expect(evidence.dirty).toBeUndefined()
+    expect(evidence.statusError).toBeDefined()
+    const scan = await scanProject(root)
+    const manifest = buildManifest({ rootId: 'fixture', generatedAt: AT, scan, git: evidence })
+    expect(manifest.gaps.some(gap => gap.code === 'git_status_failed')).toBe(true)
     expect(manifest.level).toBe('partial')
   })
 

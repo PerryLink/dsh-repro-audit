@@ -31,6 +31,8 @@ export interface GitEvidence {
   readonly commit?: string
   readonly branch?: string
   readonly dirty?: boolean
+  /** Set when `git status` could not be read, so dirty is unknown rather than false. */
+  readonly statusError?: string
   readonly error?: string
 }
 
@@ -102,6 +104,14 @@ export function gapsOf(scan: ScanResult, git: GitEvidence): ReproGap[] {
       severity: 'warning',
       detail: 'the working tree has uncommitted changes, so the recorded commit does not describe the files',
       suggestion: 'commit or stash changes before recording a manifest',
+    })
+  }
+  if (git.statusError !== undefined) {
+    gaps.push({
+      code: 'git_status_failed',
+      severity: 'warning',
+      detail: `git status failed: ${git.statusError}`,
+      suggestion: 'check repository permissions or the index, then record the manifest again; the dirty state is unknown',
     })
   }
   if (scan.lockfiles.length === 0) {
@@ -211,7 +221,7 @@ export function buildManifest(input: BuildManifestInput): ReproManifest {
   }
   for (const seed of scan.seeds) {
     artifacts.push({
-      artifactId: stableId('art', ['seed', seed.path, seed.line]),
+      artifactId: stableId('art', ['seed', seed.path, seed.line, seed.kind, String(seed.value)]),
       kind: 'seed',
       path: `${seed.path}:${seed.line}`,
       hash: hashText(`seed:${seed.path}:${seed.line}:${seed.value}`),

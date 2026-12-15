@@ -53,7 +53,7 @@ function isProjectConfig(base: string): boolean {
 const SEED_PATTERNS: ReadonlyArray<{ pattern: RegExp; kind: string }> = [
   { pattern: /\brandom_state\s*=\s*(-?\d+)/gu, kind: 'sklearn-random_state' },
   { pattern: /\bnp\.random\.seed\s*\(\s*(-?\d+)/gu, kind: 'numpy-seed' },
-  { pattern: /\brandom\.seed\s*\(\s*(-?\d+)/gu, kind: 'python-random-seed' },
+  { pattern: /(?<![\w.])random\.seed\s*\(\s*(-?\d+)/gu, kind: 'python-random-seed' },
   { pattern: /\bset\.seed\s*\(\s*(-?\d+)/gu, kind: 'r-set.seed' },
   { pattern: /\btorch\.manual_seed\s*\(\s*(-?\d+)/gu, kind: 'torch-seed' },
   { pattern: /\btf\.random\.set_seed\s*\(\s*(-?\d+)/gu, kind: 'tensorflow-seed' },
@@ -180,13 +180,11 @@ function seedsOf(relative: string, source: string): ScannedSeed[] {
   const lines = source.split('\n')
   for (const [index, line] of lines.entries()) {
     for (const { pattern, kind } of SEED_PATTERNS) {
-      pattern.lastIndex = 0
-      const match = pattern.exec(line)
-      if (match === null) continue
-      const value = Number(match[1])
-      if (!Number.isFinite(value)) continue
-      seeds.push({ path: relative, line: index + 1, value, kind })
-      break
+      for (const match of line.matchAll(pattern)) {
+        const value = Number(match[1])
+        if (!Number.isFinite(value)) continue
+        seeds.push({ path: relative, line: index + 1, value, kind })
+      }
     }
   }
   return seeds
@@ -315,7 +313,8 @@ export async function scanProject(inputRoot: string, options: ScanOptions = {}):
   if (pythonVersion !== undefined && pythonVersion.trim() !== '') python = pythonVersion.trim()
   const pyproject = await readSmall(path.join(root, 'pyproject.toml'))
   if (python === undefined && pyproject !== undefined) {
-    const match = /requires-python\s*=\s*"([^"]+)"/u.exec(pyproject)
+    // TOML allows basic ("...") and literal ('...') strings for the same key.
+    const match = /requires-python\s*=\s*["']([^"']+)["']/u.exec(pyproject)
     if (match !== null) python = match[1]
   }
 
