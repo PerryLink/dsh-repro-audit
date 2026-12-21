@@ -1,6 +1,6 @@
 {
   "name": "dsh-repro-audit",
-  "version": "0.1.17",
+  "version": "0.1.18",
   "description": "Reproducibility evidence for DeepSeek Harness: bounded read-only scan records git state, lockfiles, env pins, data hashes, figures, notebooks, seeds and commands; scores reproducibility level, detects manifest drift, and renders Markdown/SARIF report cards.",
   "author": "PerryLink contributors",
   "repository": {

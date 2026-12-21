@@ -6,7 +6,7 @@
 
 # dsh-repro-audit
 
-当前版本 `0.1.17`。
+当前版本 `0.1.18`。
 
 **Would someone else be able to reproduce this analysis — and has anything drifted since you recorded it?**
 

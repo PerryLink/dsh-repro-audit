@@ -6,7 +6,7 @@
 
 # dsh-repro-audit
 
-Versión actual `0.1.17`.
+Versión actual `0.1.18`.
 
 **¿Podría otra persona reproducir este análisis — y ha cambiado algo desde que lo registraste?**
 
