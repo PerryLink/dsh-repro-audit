@@ -4,7 +4,7 @@
 # profile load loudly. The scan is read-only and bounded; the only subprocesses
 # are git rev-parse / git status.
 - insert:
-    - id: dsh-repro-audit
+    - id: perrylink-repro-audit
       name: dsh-repro-audit
       config:
         enabled: true
