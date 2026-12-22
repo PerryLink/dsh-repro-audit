@@ -31,7 +31,7 @@ jobs:
       - name: Point the dev dependency at the checkout
         shell: bash
         run: |
-          node -e "const fs=require('fs');const p=JSON.parse(fs.readFileSync('package.json','utf8'));p.devDependencies['@perrylink/dsh-research-core']='file:.ci/dsh-research-core';fs.writeFileSync('package.json',JSON.stringify(p,null,2)+'\n')"
+          node -e "const fs=require('fs');const p=JSON.parse(fs.readFileSync('package.json','utf8'));p.devDependencies['dsh-research-core']='file:.ci/dsh-research-core';fs.writeFileSync('package.json',JSON.stringify(p,null,2)+'\n')"
 
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
         with:

@@ -8,7 +8,7 @@
  * @module dsh-repro-audit/manifest
  */
 
-import { sha256Hex, stableId, type Artifact } from '@perrylink/dsh-research-core'
+import { sha256Hex, stableId, type Artifact } from 'dsh-research-core'
 import { scanProject, type ScanResult, type ScannedCommand, type ScannedFile, type ScannedSeed } from './scan.ts'
 import { VERSION } from './version.ts'
 
