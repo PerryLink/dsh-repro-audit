@@ -1,30 +1,9 @@
 [
   {
-    "path": "docs/assets/dsh-repro-audit-hero-en-light.webp",
-    "kind": "hero",
-    "alt": "dsh-repro-audit generated hero banner (English, light)",
-    "caption": "Illustrative mockup: generated hero banner retained for external links; the README hero is now the real tool-result-card screenshot.",
-    "illustrative": true
-  },
-  {
-    "path": "docs/assets/dsh-repro-audit-hero-zh-light.webp",
-    "kind": "hero",
-    "alt": "dsh-repro-audit generated hero banner (Chinese, light)",
-    "caption": "Illustrative mockup: generated hero banner retained for external links; the README hero is now the real tool-result-card screenshot.",
-    "illustrative": true
-  },
-  {
-    "path": "docs/assets/dsh-repro-audit-demo.gif",
-    "kind": "demo",
-    "alt": "Animated dsh-repro-audit terminal session",
-    "caption": "Illustrative mockup: generated demo frames retained for external links.",
-    "illustrative": true
-  },
-  {
     "path": "docs/assets/dsh-repro-audit-tool-card-2026-12-13.png",
     "kind": "tool-result-card",
     "alt": "dsh-repro-audit real tool-result card: the repro_card call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine output",
-    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the repro_card tool result from a fixture session built with the plugin's real output. The manifest is a real read-only scan of this repository itself: level partial, 19 artifacts (git commit 10e1ce5, pnpm-lock.yaml, data, figures, seeds and package.json commands), and the no_environment warning gap; the card ends with the same turn's real repro_check drift report (level partial, \"No artifact changed, disappeared or appeared since the manifest.\"). The same turn made real repro_manifest and repro_check calls. Not a mockup; a manifest proves that these bytes existed, not that the analysis is correct.",
+    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the repro_card tool result from a fixture session built with the plugin's real output. The manifest is a real read-only scan of this repository itself: level partial, 19 artifacts (git commit 10e1ce5, pnpm-lock.yaml, data, figures, seeds and package.json commands), and the no_environment warning gap; the card ends with the same turn's real repro_check drift report.",
     "real": true,
     "input_constructed": true,
     "dsh_version": "dsh-v0.3.0-rc.1",
@@ -33,7 +12,7 @@
     "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-y/toolview-repro-audit-20261213/session.v4.jsonl",
     "session_id": "toolview-repro-audit-20261213",
     "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-y/scripts/capture-real-y.mjs <token-url-file> toolview-repro-audit-20261213 repro_card docs/assets/dsh-repro-audit-tool-card-2026-12-13.png facts.json",
-    "input_note": "The repository ships no samples/quickstart. The tool input is the repository itself: repro_manifest runs its real read-only bounded scan of this clean working tree (record store under /tmp), repro_check consumes that real manifest, and repro_card renders it. No input was constructed beyond choosing the default workspace root; the outputs are the tools' genuine render() text.",
+    "input_note": "The repository ships no samples/quickstart. The tool input is the repository itself: repro_manifest runs its real read-only bounded scan of this clean working tree (record store under /tmp), repro_check consumes that real manifest, and repro_card renders it.",
     "selectors": {
       "tool_card": "[data-tool=\"repro_card\"]",
       "card_state_ok": "[data-tool=\"repro_card\"][data-state=\"ok\"]",

@@ -1,6 +1,7 @@
 {
   "meta": {
-    "title": "Repro Audit",
-    "description": "Would someone else be able to reproduce this analysis — and has anything drifted since you recorded it?"
+    "title": "Reproducibility Audit",
+    "description": "Reproducibility evidence audit plugin for DeepSeek Harness: bounded read-only scans record git state, lockfiles, environment pins, data/figure hashes, seeds, and run commands, and detect manifest drift.",
+    "detail": "Provides repro_manifest, repro_check, and repro_card to score reproducibility levels (reproducible, partial, not_reproducible), catch changed or missing artifacts after manifest capture, and render Markdown and SARIF 2.1.0 report cards."
   }
 }
