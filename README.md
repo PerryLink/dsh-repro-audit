@@ -24,10 +24,13 @@ Install the plugin alongside the shared research core peer:
 
 ```sh
 dsh plugin --profile <name> add dsh-research-core dsh-repro-audit
+# macOS / Linux
 dsh --profile <name> --dump-config | grep dsh-repro-audit
+# Windows PowerShell
+dsh --profile <name> --dump-config | Select-String dsh-repro-audit
 ```
 
-Ask the agent to generate a manifest with `repro_manifest`, check for later changes with `repro_check`, and render a reviewer-ready summary with `repro_card`.
+Try a first prompt in chat: `Run repro_manifest on the current project and render a reviewer-ready Markdown card with repro_card` (then use `repro_check` later to detect artifact drift).
 
 ## Core Capabilities
 

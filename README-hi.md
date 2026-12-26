@@ -25,6 +25,8 @@ Verified on DeepSeek Harness `dsh-v0.4.0-alpha.1` · Node `>=24.9.0 <25` · Peer
 ```sh
 dsh plugin --profile <name> add dsh-research-core dsh-repro-audit
 dsh --profile <name> --dump-config | grep dsh-repro-audit
+# Windows PowerShell
+dsh --profile <name> --dump-config | Select-String dsh-repro-audit
 ```
 
 एजेंट से `repro_manifest` के साथ मैनिफ़ेस्ट उत्पन्न करने, `repro_check` से बाद के परिवर्तनों की जाँच करने, और `repro_card` से समीक्षक-तैयार सारांश रेंडर करने के लिए कहें।

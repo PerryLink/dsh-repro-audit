@@ -25,6 +25,8 @@ Instala el complemento junto con el peer compartido del núcleo de investigació
 ```sh
 dsh plugin --profile <name> add dsh-research-core dsh-repro-audit
 dsh --profile <name> --dump-config | grep dsh-repro-audit
+# Windows PowerShell
+dsh --profile <name> --dump-config | Select-String dsh-repro-audit
 ```
 
 Pide al agente que genere un manifiesto con `repro_manifest`, compruebe cambios posteriores con `repro_check` y renderice un resumen listo para revisión con `repro_card`.

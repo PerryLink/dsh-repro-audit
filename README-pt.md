@@ -25,6 +25,8 @@ Instale o plugin junto com o peer compartilhado do núcleo de pesquisa:
 ```sh
 dsh plugin --profile <name> add dsh-research-core dsh-repro-audit
 dsh --profile <name> --dump-config | grep dsh-repro-audit
+# Windows PowerShell
+dsh --profile <name> --dump-config | Select-String dsh-repro-audit
 ```
 
 Peça ao agente para gerar um manifesto com `repro_manifest`, verificar alterações posteriores com `repro_check` e renderizar um resumo pronto para revisão com `repro_card`.

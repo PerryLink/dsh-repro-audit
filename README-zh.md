@@ -24,10 +24,13 @@
 
 ```sh
 dsh plugin --profile <name> add dsh-research-core dsh-repro-audit
+# macOS / Linux
 dsh --profile <name> --dump-config | grep dsh-repro-audit
+# Windows PowerShell
+dsh --profile <name> --dump-config | Select-String dsh-repro-audit
 ```
 
-随后可在对话中使用 `repro_manifest` 生成清单、`repro_check` 检测后续漂移，并用 `repro_card` 渲染供审稿人审阅的报告卡。
+安装后在对话中直接试一句：`对当前项目运行 repro_manifest 生成可复现清单，并用 repro_card 输出审稿人报告卡`（后续变更可用 `repro_check` 检测漂移）。
 
 ## 核心能力
 
