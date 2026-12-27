@@ -1,11 +1,13 @@
 # dsh-repro-audit
 
+[简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+
 English | [简体中文](README-zh.md)
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-brightgreen.svg)](package.json)
 
 <!-- automd:compat -->
-Verified on DeepSeek Harness `dsh-v0.4.0-alpha.1` · Node `>=24.9.0 <25` · Peer `dsh-research-core ^0.1.0` · Zero runtime dependencies
+Verified on DeepSeek Harness `dsh-v0.4.0-rc.1` · Node `>=24.9.0 <25` · Peer `dsh-research-core ^0.1.0` · Zero runtime dependencies
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -13,6 +15,11 @@ Verified on DeepSeek Harness `dsh-v0.4.0-alpha.1` · Node `>=24.9.0 <25` · Peer
 <!-- /automd:npm-downloads -->
 
 ![dsh-repro-audit real tool-result card in DeepSeek Harness Web UI](docs/assets/dsh-repro-audit-tool-card-2026-12-13.png)
+
+
+### 装完后第一句试试
+
+> 使用 dsh-repro-audit 对当前工作区执行一次快速检查并输出结构化摘要。
 
 ## Overview
 
@@ -62,7 +69,7 @@ Key options: `enabled` (`true`), `root` (`".repro-audit"`), `workspaceRoot` (`pr
 
 ## Compatibility
 
-- **DeepSeek Harness**: `>=0.4.0-alpha.1 <0.5.0-0` (verified on `dsh-v0.4.0-alpha.1`).
+- **DeepSeek Harness**: `>=0.4.0-rc.1 <0.5.0-0` (verified on `dsh-v0.4.0-rc.1`).
 - **Node.js**: `>=24.9.0 <25` (ESM only).
 - **Peers**: `dsh-research-core ^0.1.0`, `@deepseek-ai/cordis`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery`.
 
@@ -91,3 +98,7 @@ Licensed under [Apache-2.0](LICENSE). Security policy in [SECURITY.md](SECURITY.
 <!-- automd:footer -->
 © PerryLink contributors · Apache-2.0
 <!-- /automd:footer -->
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。

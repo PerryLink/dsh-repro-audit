@@ -32,6 +32,7 @@ export function makeReproCardTool() {
       '',
       'The card lists the gaps with severity and a concrete suggestion, every artifact with its hash, and the git/runtime evidence. It states explicitly that a manifest proves bytes existed, not that the analysis is correct.',
     ].join('\n'),
+    isConcurrencySafe: () => true,
     parameters: {
       manifest: { type: 'json', required: true, description: 'A manifest returned by repro_manifest.' },
       drift: { type: 'json', description: 'Optional drift report from repro_check.' },
@@ -44,7 +45,8 @@ export function makeReproCardTool() {
         return [{ type: 'text', text: result.markdown }]
       },
     },
-    async execute(args: unknown) {
+    async execute(args: unknown, exec?: { signal?: AbortSignal }) {
+      if (exec?.signal?.aborted) return { ok: false as const, error: { code: 'ABORTED', message: 'repro_card aborted' } }
       const request = args as { manifest?: ReproManifest; drift?: DriftReport }
       const manifest = request.manifest
       if (manifest === undefined || manifest === null || typeof manifest !== 'object' || manifest.manifestVersion !== 1

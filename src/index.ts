@@ -43,6 +43,7 @@ export { makeReproCardTool } from './tools/repro-card.ts'
  * @param config - raw plugin config.
  */
 export function apply(ctx: Context, config: ConfigShape): void {
+  if ((ctx as { fiber?: { signal?: AbortSignal } }).fiber?.signal?.aborted) return
   const resolved = resolveConfig(config)
   const logger = ctx.logger('repro-audit')
   if (!resolved.enabled) {

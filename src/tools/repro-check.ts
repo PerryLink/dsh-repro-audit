@@ -30,6 +30,7 @@ export function makeReproCheckTool(runtime: ReproAuditRuntime) {
       '',
       'Reports artifacts that changed, disappeared or were added — data, lockfiles, environment pins, figures, notebooks, seeds and commands — and downgrades the level when anything that the manifest recorded no longer matches.',
     ].join('\n'),
+    isConcurrencySafe: () => true,
     parameters: {
       manifest: { type: 'json', description: 'A manifest returned by repro_manifest.' },
       manifestPath: { type: 'string', description: 'Workspace-relative path to a saved repro_manifest JSON (record format is accepted).' },
@@ -43,7 +44,8 @@ export function makeReproCheckTool(runtime: ReproAuditRuntime) {
         return [{ type: 'text', text: `repro_check: ${result.drift.level} — ${result.drift.findings.length} drift finding(s)` }]
       },
     },
-    async execute(args: unknown) {
+    async execute(args: unknown, exec?: { signal?: AbortSignal }) {
+      if (exec?.signal?.aborted) return { ok: false as const, error: { code: 'ABORTED', message: 'repro_check aborted' } }
       const request = args as { manifest?: never; manifestPath?: string; path?: string }
       try {
         const drift = await runtime.check({

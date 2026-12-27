@@ -33,6 +33,7 @@ export function makeReproManifestTool(runtime: ReproAuditRuntime) {
       '',
       'Use the returned manifest with repro_check later to detect drift, and repro_card to render a report card for a supervisor or reviewer.',
     ].join('\n'),
+    isConcurrencySafe: () => false,
     parameters: {
       path: { type: 'string', description: 'Workspace-relative project directory (default: the workspace root).' },
     },
@@ -51,7 +52,8 @@ export function makeReproManifestTool(runtime: ReproAuditRuntime) {
         ]
       },
     },
-    async execute(args: unknown) {
+    async execute(args: unknown, exec?: { signal?: AbortSignal }) {
+      if (exec?.signal?.aborted) return { ok: false as const, error: { code: 'ABORTED', message: 'repro_manifest aborted' } }
       const request = args as { path?: string }
       try {
         const result = await runtime.manifest(request.path === undefined ? {} : { path: request.path })

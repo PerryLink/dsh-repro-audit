@@ -64,7 +64,7 @@ function isManifest(value: unknown): value is ReproManifest {
 }
 
 /** Read git evidence without executing project code. */
-export async function gitEvidence(root: string): Promise<GitEvidence> {
+export async function gitEvidence(root: string, signal?: AbortSignal): Promise<GitEvidence> {
   // A host environment may set GIT_DIR/GIT_WORK_TREE (e.g. from a hook); those
   // would make `git -C root` inspect a different repository. Strip all GIT_*
   // variables so the evidence is about the requested root and nothing else.
@@ -81,6 +81,7 @@ export async function gitEvidence(root: string): Promise<GitEvidence> {
         // `git status` may otherwise refresh/write the index, and a repo-local
         // fsmonitor hook is an arbitrary command; disable both.
         env: gitEnv,
+        ...(signal === undefined ? {} : { signal }),
       })
       return { stdout: stdout.trim() }
     } catch (error) {
