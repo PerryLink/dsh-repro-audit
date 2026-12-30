@@ -2,12 +2,10 @@
 
 [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
-English | [简体中文](README-zh.md)
-
-[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-brightgreen.svg)](package.json)
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![Node](https://img.shields.io/badge/node-%5E24.22.3%20%7C%7C%20%3E%3D26.13.1-339933?style=flat-square&labelColor=2B3245)](package.json)
 
 <!-- automd:compat -->
-Verified on DeepSeek Harness `dsh-v0.4.0-rc.1` · Node `>=24.9.0 <25 || >=26.13.1` · Peer `dsh-research-core ^0.1.0` · Zero runtime dependencies
+Verified on DeepSeek Harness `dsh-v0.4.0-rc.1` (adapted for `0.4.1-alpha.1` PTC default mode) · Node `^24.22.3 || >=26.13.1` · Peer `dsh-research-core ^0.1.0` · Zero runtime dependencies
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -17,9 +15,9 @@ Verified on DeepSeek Harness `dsh-v0.4.0-rc.1` · Node `>=24.9.0 <25 || >=26.13.
 ![dsh-repro-audit real tool-result card in DeepSeek Harness Web UI](docs/assets/dsh-repro-audit-tool-card-2026-12-13.png)
 
 
-### 装完后第一句试试
+### Try This First
 
-> 使用 dsh-repro-audit 对当前工作区执行一次快速检查并输出结构化摘要。
+> Run `repro_manifest` on the current project and render a reviewer-ready Markdown card with `repro_card`.
 
 ## Overview
 
@@ -69,8 +67,8 @@ Key options: `enabled` (`true`), `root` (`".repro-audit"`), `workspaceRoot` (`pr
 
 ## Compatibility
 
-- **DeepSeek Harness**: `>=0.4.0-rc.1 <0.5.0-0` (verified on `dsh-v0.4.0-rc.1`).
-- **Node.js**: `>=24.9.0 <25 || >=26.13.1` (ESM only).
+- **DeepSeek Harness**: `>=0.4.0-rc.1 <0.5.0-0` (verified on `dsh-v0.4.0-rc.1`, adapted for `0.4.1-alpha.1` PTC default mode).
+- **Node.js**: `^24.22.3 || >=26.13.1` (ESM only).
 - **Peers**: `dsh-research-core ^0.1.0`, `@deepseek-ai/cordis`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery`.
 
 ## Extensions & Advanced Usage

@@ -180,9 +180,9 @@ export class ReproAuditRuntime {
     const validation = validateRep(record)
     if (!validation.ok) throw new ReproError('STORE_ERROR', `refusing to write an invalid REP record: ${validation.issues[0]?.code ?? 'unknown'}`)
     const directoryOut = path.join(this.config.root, 'records')
-    await mkdir(directoryOut, { recursive: true })
+    await mkdir(directoryOut, { recursive: true, mode: 0o700 })
     const recordPath = path.join(directoryOut, `${record.recordId}.json`)
-    await writeFile(recordPath, `${JSON.stringify({ manifest, record }, null, 2)}\n`, 'utf8')
+    await writeFile(recordPath, `${JSON.stringify({ manifest, record }, null, 2)}\n`, { encoding: 'utf8', mode: 0o600 })
     return { manifest, recordPath }
   }
 
