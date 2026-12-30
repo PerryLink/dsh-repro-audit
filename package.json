@@ -83,7 +83,8 @@
     "dsh-research-core": "file:../dsh-research-core",
     "@types/node": "^24.0.0",
     "typescript": "^5.9.0",
-    "vitest": "^3.2.0"
+    "vitest": "^3.2.0",
+    "@perrylink/dsh-core": "^0.1.0"
   },
   "scripts": {
     "check": "pnpm run typecheck && pnpm test && pnpm run build && pnpm run verify:package",
