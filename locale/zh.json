@@ -2,6 +2,6 @@
   "meta": {
     "title": "复现审计",
     "description": "面向 DeepSeek Harness 的可复现性证据审计插件：有界只读扫描记录 Git 状态、锁文件、环境声明、数据与图表哈希、随机种子与运行命令，并检测清单漂移。",
-    "detail": "提供 repro_manifest、repro_check 与 repro_card 三个工具，自动评定可复现等级（reproducible/partial/not_reproducible），识别数据或产物漂移，并生成 Markdown 与 SARIF 2.1.0 审计报告卡。"
+    "detail": "docs/MARKET-zh.md"
   }
 }
